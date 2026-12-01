@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dyrov8ta48hjp" path="res://fish/fish.gd" id="1_qfdhk"]
 [ext_resource type="Texture2D" uid="uid://cw411k6rkd4mq" path="res://assets/fish_idle.png" id="2_y3qgp"]
+[ext_resource type="Script" uid="uid://bhu2rgufrhgrd" path="res://fish/state_machine.gd" id="3_wy1ge"]
+[ext_resource type="Script" uid="uid://b5yf34m2hcacv" path="res://fish/ray_cast_2d.gd" id="3_x746t"]
+[ext_resource type="Script" uid="uid://bbtlokshjwvxg" path="res://fish/idle_state.gd" id="4_12uvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
 size = Vector2(40, 11)
@@ -15,3 +18,26 @@ shape = SubResource("RectangleShape2D_ip871")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=918717500]
 texture = ExtResource("2_y3qgp")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1116168184]
+position = Vector2(21, 0)
+exclude_parent = false
+target_position = Vector2(20, 0)
+script = ExtResource("3_x746t")
+
+[node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_wy1ge")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node2D" parent="StateMachine" unique_id=1171867492]
+script = ExtResource("4_12uvg")
+
+[node name="SleepyState" type="Node2D" parent="StateMachine" unique_id=1252682206]
+
+[node name="DeadState" type="Node2D" parent="StateMachine" unique_id=1858555152]
+
+[node name="HangryState" type="Node2D" parent="StateMachine" unique_id=1999375102]
+
+[node name="OverfedState" type="Node2D" parent="StateMachine" unique_id=1952294224]
+
+[connection signal="near_wall" from="RayCast2D" to="StateMachine/IdleState" method="_on_ray_cast_2d_near_wall"]
