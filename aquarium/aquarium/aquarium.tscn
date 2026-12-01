@@ -1,3 +1,28 @@
 [gd_scene format=3 uid="uid://858p8kbbm3yh"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fhu2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl5p1"]
+size = Vector2(20, 223)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fl5p1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2vlg"]
+size = Vector2(20, 200)
+
 [node name="Aquarium" type="Node2D" unique_id=144783636]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=76258899]
+physics_material_override = SubResource("PhysicsMaterial_fhu2k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=417220252]
+position = Vector2(0, 101.5)
+shape = SubResource("RectangleShape2D_fl5p1")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=597971188]
+position = Vector2(200, 0)
+physics_material_override = SubResource("PhysicsMaterial_fl5p1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1037158319]
+position = Vector2(0, 90)
+shape = SubResource("RectangleShape2D_e2vlg")
