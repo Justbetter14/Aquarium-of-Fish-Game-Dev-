@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b5vd56x58fu2k"]
 
-[ext_resource type="Texture2D" uid="uid://cyqc2ep420mll" path="res://icon.svg" id="1_qm6mm"]
+[ext_resource type="Texture2D" uid="uid://cot4wkkoei7th" path="res://assets/Goldfishshses.png" id="1_qm6mm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qm6mm"]
-radius = 68.06615
+radius = 7.0
 
 [node name="Fooood" type="CharacterBody2D" unique_id=106356242]
 
