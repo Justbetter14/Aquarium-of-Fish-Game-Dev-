@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://858p8kbbm3yh"]
 
 [ext_resource type="Texture2D" uid="uid://ds741ajlat1m8" path="res://assets/fishtank.png" id="1_2hjiy"]
+[ext_resource type="Script" uid="uid://wpcd5a7gxu8u" path="res://aquarium/aquarium.gd" id="1_o2sfw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fhu2k"]
 
@@ -50,6 +51,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_2hjiy")
 
 [node name="Aquarium" type="Node2D" unique_id=144783636]
+script = ExtResource("1_o2sfw")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=76258899]
 physics_material_override = SubResource("PhysicsMaterial_fhu2k")
