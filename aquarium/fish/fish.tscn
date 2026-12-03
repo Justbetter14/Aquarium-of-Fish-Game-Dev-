@@ -29,7 +29,7 @@ flip_h = true
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_wy1ge")
-initial_state = NodePath("OverfedState")
+initial_state = NodePath("IdleState")
 
 [node name="IdleState" type="Node2D" parent="StateMachine" unique_id=1171867492]
 script = ExtResource("4_12uvg")
