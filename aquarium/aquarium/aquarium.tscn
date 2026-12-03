@@ -75,3 +75,4 @@ tile_set = SubResource("TileSet_e2vlg")
 
 [node name="Fish" parent="." unique_id=1787650164 instance=ExtResource("3_84gvn")]
 position = Vector2(57, 41)
+scale = Vector2(-1, 1)

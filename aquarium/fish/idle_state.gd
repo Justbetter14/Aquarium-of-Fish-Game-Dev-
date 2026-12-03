@@ -1,11 +1,11 @@
 extends State
 
-@export var speed = 5000
+@export var speed = 50000
 var direction : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	direction = 1
+	direction = -1
 	get_parent().get_parent().get_node("Sprite2D").texture = load("res://assets/fish_idle.png")
 
 
