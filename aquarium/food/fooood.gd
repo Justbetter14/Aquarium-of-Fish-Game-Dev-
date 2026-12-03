@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Area2D
 
 
 const SPEED = 300.0
@@ -12,6 +12,4 @@ func _ready() -> void:
 		$Sprite2D2.visible = true
 
 func _physics_process(delta: float) -> void:
-	velocity.y = SPEED
-	
-	move_and_slide()
+	position.y += SPEED * delta

@@ -7,7 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_qm6mm"]
 radius = 7.0
 
-[node name="Fooood" type="CharacterBody2D" unique_id=106356242]
+[node name="Fooood" type="Area2D" unique_id=351149893]
 script = ExtResource("1_em0dc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=231647824]
