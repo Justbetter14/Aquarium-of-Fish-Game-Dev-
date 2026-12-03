@@ -13,8 +13,11 @@
 size = Vector2(40, 11)
 
 [node name="Fish" type="CharacterBody2D" unique_id=1787650164]
-collision_mask = 2
+collision_layer = 2
 script = ExtResource("1_qfdhk")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=37901351]
+target_position = Vector2(-25, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419076957]
 position = Vector2(0, -0.5)
@@ -23,9 +26,6 @@ shape = SubResource("RectangleShape2D_ip871")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=918717500]
 texture = ExtResource("2_y3qgp")
 flip_h = true
-
-[node name="RayCast2D" type="RayCast2D" parent="Sprite2D" unique_id=37901351]
-target_position = Vector2(-25, 0)
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_wy1ge")
