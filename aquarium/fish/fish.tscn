@@ -8,7 +8,7 @@
 size = Vector2(40, 11)
 
 [node name="Fish" type="CharacterBody2D" unique_id=1787650164]
-collision_mask = 2
+collision_layer = 2
 script = ExtResource("1_qfdhk")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=37901351]
