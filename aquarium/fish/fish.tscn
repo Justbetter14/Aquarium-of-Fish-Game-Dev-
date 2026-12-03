@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://dyrov8ta48hjp" path="res://fish/fish.gd" id="1_qfdhk"]
 [ext_resource type="Texture2D" uid="uid://cw411k6rkd4mq" path="res://assets/fish_idle.png" id="2_y3qgp"]
 [ext_resource type="Script" uid="uid://bhu2rgufrhgrd" path="res://fish/state_machine.gd" id="3_wy1ge"]
-[ext_resource type="Script" uid="uid://b5yf34m2hcacv" path="res://fish/ray_cast_2d.gd" id="3_x746t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
 size = Vector2(40, 11)
 
 [node name="Fish" type="CharacterBody2D" unique_id=1787650164]
+collision_mask = 2
 script = ExtResource("1_qfdhk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419076957]
@@ -19,11 +19,8 @@ shape = SubResource("RectangleShape2D_ip871")
 texture = ExtResource("2_y3qgp")
 flip_h = true
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1116168184]
-position = Vector2(21, 0)
-exclude_parent = false
-target_position = Vector2(20, 0)
-script = ExtResource("3_x746t")
+[node name="RayCast2D" type="RayCast2D" parent="Sprite2D" unique_id=37901351]
+target_position = Vector2(-25, 0)
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_wy1ge")
@@ -38,5 +35,3 @@ initial_state = NodePath("IdleState")
 [node name="HangryState" type="Node2D" parent="StateMachine" unique_id=1999375102]
 
 [node name="OverfedState" type="Node2D" parent="StateMachine" unique_id=1952294224]
-
-[connection signal="near_wall" from="RayCast2D" to="StateMachine/IdleState" method="_on_ray_cast_2d_near_wall"]

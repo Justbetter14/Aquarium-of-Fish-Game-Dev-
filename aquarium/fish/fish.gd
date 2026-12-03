@@ -10,16 +10,12 @@ var direction = -1
 func _ready() -> void:
 	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-		
-	pass
-
 func _physics_process(delta: float) -> void:
 	velocity.x = direction * speed
 	
 	move_and_slide()
 	
-	if is_on_wall():
+	if $Sprite2D/RayCast2D.is_colliding():
 		direction *= -1
-		sprite.flip_h = (direction > 0)
+		sprite.flip_h = not sprite.flip_h
+		$Sprite2D/RayCast2D.scale.x *= -1

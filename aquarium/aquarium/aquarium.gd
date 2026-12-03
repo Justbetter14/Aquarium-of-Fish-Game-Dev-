@@ -1,6 +1,7 @@
 extends Node2D
 
 const food := preload("res://food/fooood.tscn")
+const fish := preload("res://fish/fish.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -20,8 +21,9 @@ func _process(delta: float) -> void:
 		add_child(init)
 	
 	if Input.is_action_just_pressed("Right Click"):
-		# Spawn Fish
-		pass
+		var init := fish.instantiate()
+		init.global_position = get_global_mouse_position()
+		add_child(init)
 	
 	if Input.is_action_just_pressed("select"):
 		Globals.clean.emit()
