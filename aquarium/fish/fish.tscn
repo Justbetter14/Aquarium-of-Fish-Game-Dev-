@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://dyrov8ta48hjp" path="res://fish/fish.gd" id="1_qfdhk"]
 [ext_resource type="Texture2D" uid="uid://cw411k6rkd4mq" path="res://assets/fish_idle.png" id="2_y3qgp"]
 [ext_resource type="Script" uid="uid://bhu2rgufrhgrd" path="res://fish/state_machine.gd" id="3_wy1ge"]
+[ext_resource type="Script" uid="uid://bbtlokshjwvxg" path="res://fish/idle_state.gd" id="4_12uvg"]
+[ext_resource type="Script" uid="uid://cdddfhe8gf0bu" path="res://fish/sleepy_state.gd" id="6_jeltl"]
+[ext_resource type="Script" uid="uid://dx74hi6pyeuob" path="res://fish/dead_state.gd" id="7_56uai"]
+[ext_resource type="Script" uid="uid://pqak78pgdjdw" path="res://fish/hangry_state.gd" id="8_irjxy"]
+[ext_resource type="Script" uid="uid://c6o01yha30kt0" path="res://fish/overfed_state.gd" id="9_syiqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
 size = Vector2(40, 11)
@@ -24,14 +29,19 @@ target_position = Vector2(-25, 0)
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_wy1ge")
-initial_state = NodePath("IdleState")
+initial_state = NodePath("OverfedState")
 
 [node name="IdleState" type="Node2D" parent="StateMachine" unique_id=1171867492]
+script = ExtResource("4_12uvg")
 
 [node name="SleepyState" type="Node2D" parent="StateMachine" unique_id=1252682206]
+script = ExtResource("6_jeltl")
 
 [node name="DeadState" type="Node2D" parent="StateMachine" unique_id=1858555152]
+script = ExtResource("7_56uai")
 
 [node name="HangryState" type="Node2D" parent="StateMachine" unique_id=1999375102]
+script = ExtResource("8_irjxy")
 
 [node name="OverfedState" type="Node2D" parent="StateMachine" unique_id=1952294224]
+script = ExtResource("9_syiqg")
