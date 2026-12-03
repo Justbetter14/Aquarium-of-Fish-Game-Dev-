@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if $Sprite2D/RayCast2D.is_colliding():
+	if $RayCast2D.is_colliding():
 		direction *= -1
 		sprite.flip_h = not sprite.flip_h
-		$Sprite2D/RayCast2D.scale.x *= -1
+		$RayCast2D.scale.x *= -1
