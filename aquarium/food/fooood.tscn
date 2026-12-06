@@ -7,7 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_qm6mm"]
 radius = 7.0
 
-[node name="Fooood" type="Area2D" unique_id=351149893]
+[node name="Fooood" type="Area2D" unique_id=351149893 groups=["food"]]
 script = ExtResource("1_em0dc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=231647824]
@@ -21,3 +21,5 @@ texture = ExtResource("2_pl62c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73717203]
 shape = SubResource("CircleShape2D_qm6mm")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

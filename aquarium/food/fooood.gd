@@ -12,4 +12,10 @@ func _ready() -> void:
 		$Sprite2D2.visible = true
 
 func _physics_process(delta: float) -> void:
-	position.y += SPEED * delta
+	if position.y < 320: position.y += SPEED * delta
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group("foodEatable"):
+		area.get_parent().foodAte.emit()
+		queue_free()

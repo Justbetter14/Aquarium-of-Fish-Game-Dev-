@@ -11,6 +11,7 @@ func enter() -> void:
 
 # Called when leaving this state
 func exit() -> void:
+	state_machine = $StateMachine
 	pass
 
 # Called every physics frame while this state is active
