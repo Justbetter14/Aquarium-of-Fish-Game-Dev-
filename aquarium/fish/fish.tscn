@@ -12,6 +12,7 @@ radius = 11.0
 
 [node name="Fish" type="CharacterBody2D" unique_id=1787650164]
 collision_layer = 2
+input_pickable = true
 script = ExtResource("1_qfdhk")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=37901351]
@@ -33,3 +34,16 @@ shape = SubResource("CircleShape2D_76qcb")
 
 [node name="StateMachine" type="Node2D" parent="." unique_id=1695838211]
 script = ExtResource("3_wy1ge")
+
+[node name="Idle" type="Node2D" parent="StateMachine" unique_id=1227543752]
+
+[node name="Dead" type="Node2D" parent="StateMachine" unique_id=120318976]
+
+[node name="Hangry" type="Node2D" parent="StateMachine" unique_id=1440749971]
+
+[node name="Sleepy" type="Node2D" parent="StateMachine" unique_id=2106673049]
+
+[node name="Overfed" type="Node2D" parent="StateMachine" unique_id=228251357]
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
