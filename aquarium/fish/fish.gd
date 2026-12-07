@@ -23,9 +23,11 @@ func _ready() -> void:
 	$StateMachine.sleep.connect(sleepSwap)
 
 func _physics_process(delta: float) -> void:
-	if sleep or dead:
+	if sleep:
 		$Mouth/CollisionShape2D.disabled = true
-		pass
+	elif dead:
+		$Mouth/CollisionShape2D.disabled = true
+		if position.y > 20: position.y -= speed * delta
 	elif hungry and get_tree().get_nodes_in_group("food"):
 		if foodAte:
 			$StateMachine/Hangry.foodEaten()
