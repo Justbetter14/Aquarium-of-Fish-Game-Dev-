@@ -16,7 +16,11 @@ func state() -> void:
 
 func foodEaten():
 	if randi_range(0, 1) == 0:
-		super.exit(get_parent().get_node("Overfed"))
+		if get_parent().get_parent().goldfish > 1:
+			super.exit(get_parent().get_node("Overfed"))
+			get_parent().get_parent().goldfish = 0
+		else:
+			super.exit(get_parent().get_node("Hangry"))
 	else:
 		super.exit(get_parent().get_node("Sleepy"))
 

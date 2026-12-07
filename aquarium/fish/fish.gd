@@ -8,6 +8,7 @@ var direction = -1
 
 @export var hungry: bool = false
 var foodAte: bool = false
+var goldfish: int = 0
 
 var mouseInRange: bool = false
 @export var dead: bool = false
