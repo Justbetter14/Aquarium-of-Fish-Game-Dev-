@@ -17,3 +17,4 @@ func foodEaten():
 		super.exit(get_parent().get_node("Dead"))
 	else:
 		super.exit(get_parent().get_node("Sleepy"))
+		get_parent().get_parent().goldfish = 0
