@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dyrov8ta48hjp" path="res://fish/fish.gd" id="1_qfdhk"]
 [ext_resource type="Texture2D" uid="uid://cw411k6rkd4mq" path="res://assets/fish_idle.png" id="2_y3qgp"]
-[ext_resource type="Script" uid="uid://bhu2rgufrhgrd" path="res://fish/state_machine.gd" id="3_wy1ge"]
+[ext_resource type="Script" uid="uid://dm5s4fqtcdp4r" path="res://fish/state.gd" id="3_12uvg"]
+[ext_resource type="Script" uid="uid://bp24jyvpxi2yy" path="res://fish/states/idle.gd" id="3_wy1ge"]
+[ext_resource type="Script" uid="uid://d1syrr4a5gbow" path="res://fish/states/dead.gd" id="5_x746t"]
+[ext_resource type="Script" uid="uid://dn52n8a15lxu1" path="res://fish/states/hangry.gd" id="6_sgxm1"]
+[ext_resource type="Script" uid="uid://chx416g2m1n01" path="res://fish/states/sleepy.gd" id="7_en3yg"]
+[ext_resource type="Script" uid="uid://ev2h27fn23em" path="res://fish/states/overfed.gd" id="8_76qcb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
 size = Vector2(40, 11)
@@ -32,18 +37,39 @@ flip_h = true
 position = Vector2(-13, 0)
 shape = SubResource("CircleShape2D_76qcb")
 
-[node name="StateMachine" type="Node2D" parent="." unique_id=1695838211]
-script = ExtResource("3_wy1ge")
+[node name="StateMachine" type="Node2D" parent="." unique_id=1695838211 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_12uvg")
+initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node2D" parent="StateMachine" unique_id=1227543752]
+script = ExtResource("3_wy1ge")
+
+[node name="Timer" type="Timer" parent="StateMachine/Idle" unique_id=33298604]
+wait_time = 60.0
+one_shot = true
 
 [node name="Dead" type="Node2D" parent="StateMachine" unique_id=120318976]
+script = ExtResource("5_x746t")
 
 [node name="Hangry" type="Node2D" parent="StateMachine" unique_id=1440749971]
+script = ExtResource("6_sgxm1")
+
+[node name="Timer" type="Timer" parent="StateMachine/Hangry" unique_id=1290835548]
+wait_time = 20.0
+one_shot = true
 
 [node name="Sleepy" type="Node2D" parent="StateMachine" unique_id=2106673049]
+script = ExtResource("7_en3yg")
+
+[node name="Timer" type="Timer" parent="StateMachine/Sleepy" unique_id=1685199855]
+wait_time = 30.0
+one_shot = true
 
 [node name="Overfed" type="Node2D" parent="StateMachine" unique_id=228251357]
+script = ExtResource("8_76qcb")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="StateMachine/Idle/Timer" to="StateMachine/Idle" method="_on_timer_timeout"]
+[connection signal="timeout" from="StateMachine/Hangry/Timer" to="StateMachine/Hangry" method="_on_timer_timeout"]
+[connection signal="timeout" from="StateMachine/Sleepy/Timer" to="StateMachine/Sleepy" method="_on_timer_timeout"]

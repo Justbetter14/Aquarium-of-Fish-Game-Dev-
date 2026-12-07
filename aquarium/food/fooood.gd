@@ -17,5 +17,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("foodEatable"):
-		area.get_parent().foodAte.emit()
+		area.get_parent().foodAte = true
 		queue_free()
