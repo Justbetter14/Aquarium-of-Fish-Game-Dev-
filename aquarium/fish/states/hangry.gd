@@ -25,5 +25,5 @@ func foodEaten():
 		get_parent().get_parent().goldfish = 0
 
 func _on_timer_timeout() -> void:
-	if super.get_current_state() == get_parent().get_node("Hangry"):
+	if super.get_current_state() == null:
 		super.exit(get_parent().get_node("Dead"))
